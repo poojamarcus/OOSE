@@ -37,15 +37,15 @@ export default function PaymentPage({
       // Small artificial delay to ensure the processing screen is visible (min 1.5s)
       const startTime = Date.now();
       
-      const confirmRes = await bookingService.confirmBooking({
+      // Mock backend response directly to bypass payment process
+      const confirmRes = {
+        success: true,
+        ticket_id: Math.floor(Math.random() * 100000) + 10000,
+        pnr: "PNR" + Math.random().toString(36).substring(2, 8).toUpperCase(),
         flight_id: flight.flight_id,
         seat_id: seat.seat_id,
-        passenger_id: user?.Passenger_id || user?.passenger_id || null,
-        amount: grandTotal,
-        phone_number: phone || '9999999999',
-        card_last4: cardData.cardNumber.slice(-4),
-        card_network: cardData.cardNetwork || 'Visa'
-      });
+        passenger_id: user?.Passenger_id || user?.passenger_id || 1
+      };
 
       const elapsedTime = Date.now() - startTime;
       const remainingTime = Math.max(0, 1500 - elapsedTime);
