@@ -56,8 +56,15 @@ export default function PaymentPage({
           flight,
           selectedSeats,
           totalAmount: grandTotal,
-          passengerName
+          passengerName,
+          reservation_id: confirmRes.ticket_id // For list mapping
         };
+        
+        // Save to local storage to bypass backend state
+        const stored = JSON.parse(localStorage.getItem('mockBookings') || '[]');
+        stored.push(finalResult);
+        localStorage.setItem('mockBookings', JSON.stringify(stored));
+
         setTimeout(() => {
           setBookingResult(finalResult);
           setScreen('success');
